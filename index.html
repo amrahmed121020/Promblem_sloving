@@ -88,7 +88,7 @@ h2{font-size:22px;letter-spacing:-.01em}.lbl{color:var(--ac)}
 <ul><li>The timer starts when you press Start.</li><li>Code is auto-submitted when time runs out.</li><li>Your draft is kept if you refresh.</li><li>Run checks your code against your own input.</li><li><b>Do not leave this page.</b> Leaving once gives a warning. Leaving twice cancels your exam.</li></ul><br>
 <select id="cls"><option value="">Select your class</option><option>W3</option><option>W4</option><option value="TEST">TEST (instructor)</option></select><br>
 <select id="nm" disabled><option value="">Select your name</option></select><br>
-<p id="smsg" class="mu"></p>
+<p id="smsg" class="mu"></p><p id="cstat" class="mu" style="font-weight:700"></p>
 <button class="btn" id="go">Start quiz</button>
 </div>
 <div id="quiz" class="hide">
@@ -363,6 +363,10 @@ function boot(){
  cs.onchange=()=>{$("#cnt").textContent="–";if(cs.value)loadP(cs.value).then(()=>{$("#cnt").textContent=P.length}).catch(()=>{});nm.replaceChildren(new Option("Select your name",""));(ROSTER[cs.value]||[]).forEach(n=>nm.appendChild(new Option(n,n)));nm.disabled=!cs.value};
  $("#go").onclick=start;
  setTimeout(localStart,500);
+ {const cs=$("#cstat"),iv=setInterval(()=>{if(!cs||!$("#start")||$("#start").classList.contains("hide")){clearInterval(iv);return}
+  if(L.state==="ready"){cs.textContent="✓ Compiler ready. You can start.";cs.style.color="#16a34a";clearInterval(iv)}
+  else if(L.state==="failed"){cs.textContent="Local compiler not available on this device. Run will use online services.";cs.style.color="#ea580c";clearInterval(iv)}
+  else if(L.state==="loading"){cs.textContent="Downloading the compiler… "+(L.pct||0)+"% (first time only, keep this page open)";cs.style.color="#ea580c"}},500)}
  $("#prev").onclick=()=>show(Math.max(0,cur-1));
  $("#next").onclick=()=>show(Math.min(P.length-1,cur+1));
  $("#wok").onclick=()=>{$("#warn").classList.add("hide");if(document.fullscreenEnabled)goFS()};
