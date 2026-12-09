@@ -22,7 +22,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px
 <div class="card"><div class="top"><h1>Exam time</h1><span class="mu" id="xt">Extra time given so far: …</span></div>
 <p class="mu">Adds minutes to every student's timer, including students who are taking the exam right now (their page picks it up within 25 seconds). Use a negative number to take minutes back.</p>
 <div class="bar" style="margin-bottom:0"><input type="number" id="xm" value="10" min="-60" max="120" step="1" style="flex:0 0 110px;min-width:90px"><button id="xa">Add time for everyone</button><span class="mu" id="xr" style="align-self:center"></span></div></div>
-<div class="card"><div class="bar"><select id="fc"><option value="">All classes</option></select><input id="q" placeholder="Search by name…"><button class="s" id="rf">Refresh</button></div>
+<div class="card"><div class="bar"><select id="fc"><option value="">All classes</option></select><input id="q" placeholder="Search by name…"><button class="s" id="rf">Refresh</button><button class="s" id="ar">Allow re-entry (all)</button><button class="s" id="at">Allow retake (all)</button></div>
 <div class="wrap"><table><thead><tr><th>Class</th><th>Name</th><th>Status</th><th>Warnings</th><th>Started</th><th>Last seen</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><p class="mu" id="cnt"></p></div>
 </div></main>
 <script>
@@ -77,5 +77,18 @@ $("#xa").onclick=async()=>{const m=parseInt($("#xm").value,10);if(!m||m<-60||m>1
  $("#xa").disabled=true;$("#xr").textContent="Sending…";
  try{const j=await call({action:"addtime",minutes:m});if(j&&j.ok){showX(j.extra);$("#xr").textContent="Done. Students get it within 25 seconds."}else $("#xr").textContent=j&&j.reason==="bad_password"?"Wrong password.":"Server could not add time (update the Apps Script first)."}catch(e){$("#xr").textContent="Connection problem. Try again."}
  $("#xa").disabled=false};
+async function allowAll(kind,b,label){if(!last)return;const map={};last.rows.forEach(r=>map[r.cls+"|"+r.name]=r);
+ const fc=$("#fc").value,q=norm($("#q").value.trim()),todo=[];
+ for(const cls of Object.keys(ROSTER)){if(fc&&fc!==cls)continue;for(const name of ROSTER[cls]){if(q&&!norm(name).includes(q))continue;
+  const r=map[cls+"|"+name];if(!r)continue;const k=status(r,last.now)[2];
+  if(kind==="re"?(k==="on"||k==="off"):(k==="done"||k==="bad"))todo.push({cls,name})}}
+ if(!todo.length){$("#cnt").textContent="Nobody to allow in the current list.";return}
+ if(!confirm((kind==="re"?"Let "+todo.length+" students back into the SAME attempt?":"Allow "+todo.length+" students to take the exam AGAIN from the start?")))return;
+ b.disabled=true;let n=0,bad=0;
+ const worker=async()=>{while(todo.length){const t=todo.shift();try{const j=await call({action:"allow",cls:t.cls,name:t.name});if(!j||!j.ok)bad++}catch(e){bad++}n++;b.textContent="Allowing… "+n}};
+ await Promise.all([worker(),worker(),worker()]);
+ b.disabled=false;b.textContent=label;await load();$("#cnt").textContent="Allowed "+(n-bad)+" students"+(bad?(", "+bad+" failed, press the button again"):"")+"."}
+$("#ar").onclick=()=>allowAll("re",$("#ar"),"Allow re-entry (all)");
+$("#at").onclick=()=>allowAll("rt",$("#at"),"Allow retake (all)");
 $("#fc").onchange=render;$("#q").oninput=render;$("#rf").onclick=load;
 </script></body></html>
