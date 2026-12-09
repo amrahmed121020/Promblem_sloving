@@ -32,16 +32,6 @@ window.PROBLEMS=[
    "f": "Format: h k r, then A B C. Use double and compare the distance with r using a small epsilon (1e-9). Write a complete program with main()."
  },
  {
-   "t": "findIntersection (line and line)",
-   "lv": "Geometry",
-   "d": "Two lines are given in slope-intercept form: y = m1*x + c1 and y = m2*x + c2. Determine whether they intersect at one point, are parallel, or are the same line.",
-   "i": "First line: m1 c1 (slope and intercept of line 1).\nSecond line: m2 c2 (slope and intercept of line 2).",
-   "o": "If the lines meet at one point print: The lines intersect at (x, y)\nIf they are the same line print: The lines are the same (infinite intersections).\nIf they are parallel print: The lines are parallel and do not intersect.",
-   "x": "Input:\n-1 4\n1 0\nOutput:\nThe lines intersect at (2, 2)\ny = -x + 4 and y = x meet at x = (c2 - c1) / (m1 - m2) = 2, then y = m1*x + c1 = 2.",
-   "s": "-1 4\n1 0",
-   "f": "Format: m1 c1, then m2 c2 (use double). If m1 == m2 the lines are parallel or the same; otherwise x = (c2 - c1) / (m1 - m2). Write a complete program with main()."
- },
- {
    "t": "Knapsack",
    "lv": "Dynamic programming",
    "d": "There are n items. Item i has weight w_i and value v_i. You have a bag that can carry total weight at most W. Each item can be taken at most once (0/1 knapsack). Find the maximum total value you can carry.",
