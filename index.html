@@ -242,6 +242,7 @@ async function run(i,btn,out){
 
 function build(){
  const pane=$("#pane"),tb=$("#tabs");
+ P.forEach((p,i)=>{try{if(localStorage.getItem("pt"+i)!==p.t){localStorage.removeItem("draft"+i);localStorage.removeItem("in"+i);localStorage.setItem("pt"+i,p.t)}}catch(e){}});
  P.forEach((p,i)=>{
   const t=document.createElement("button");t.className="tab";t.textContent=i+1;t.onclick=()=>show(i);tb.appendChild(t);tabs.push(t);
   const c=document.createElement("div");c.className="card hide";
