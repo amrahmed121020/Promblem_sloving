@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Admin</title>
+<style>
+:root{--bg:#f4f6fc;--card:#fff;--tx:#101828;--mu:#667085;--bd:#e4e8f1;--ac:#6366f1;--ac2:#a855f7;--ok:#16a34a;--er:#dc2626;--wa:#ea580c;--sh:0 12px 32px -14px rgba(60,70,140,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0e16;--card:#141926;--tx:#eef1f8;--mu:#9aa4b8;--bd:#252c3d;--ac:#818cf8;--ac2:#c084fc;--sh:0 12px 32px -14px rgba(0,0,0,.7);color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 8% -8%,rgba(99,102,241,.2),transparent),radial-gradient(700px 420px at 100% 0,rgba(168,85,247,.16),transparent),var(--bg);background-attachment:fixed;min-height:100vh}
+main{max-width:1080px;margin:0 auto;padding:18px}.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:22px;margin:0;display:flex;align-items:center;gap:10px}
+.logo{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:10px;padding:3px 10px;font:700 13px ui-monospace,monospace}
+input,select{padding:10px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+button{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:10px;padding:9px 16px;font:700 14px inherit;cursor:pointer}button.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}button:disabled{opacity:.5}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}.sum div{background:var(--bg);border-radius:14px;padding:10px 14px;border-top:4px solid var(--c,var(--bd))}.sum b{display:block;font-size:26px;line-height:1.2}.sum span{color:var(--mu);font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);font-size:14px;vertical-align:top}th{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.05em}tr:hover td{background:rgba(99,102,241,.05)}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:12px;white-space:nowrap}.t-none{background:var(--bg);color:var(--mu)}.t-on{background:rgba(22,163,74,.15);color:var(--ok)}.t-off{background:rgba(234,88,12,.15);color:var(--wa)}.t-done{background:rgba(99,102,241,.15);color:var(--ac)}.t-bad{background:rgba(220,38,38,.15);color:var(--er)}
+.hide{display:none}.wrap{overflow-x:auto}.mu{color:var(--mu);font-size:13px}
+</style></head><body><main>
+<div class="card" id="login"><h1><span class="logo">C++</span>Quiz admin</h1><p class="mu">Enter the admin password to see the live status.</p><input type="password" id="pw" placeholder="Admin password"> <button id="in">Log in</button><p class="mu" id="msg"></p></div>
+<div id="app" class="hide">
+<div class="card"><div class="top"><h1><span class="logo">C++</span>Live status</h1><span class="mu" id="upd"></span></div><div class="sum" id="sum"></div></div>
+<div class="card"><div class="top"><h1>Exam time</h1><span class="mu" id="xt">Extra time given so far: …</span></div>
+<p class="mu">Adds minutes to every student's timer, including students who are taking the exam right now (their page picks it up within 25 seconds). Use a negative number to take minutes back.</p>
+<div class="bar" style="margin-bottom:0"><input type="number" id="xm" value="10" min="-60" max="120" step="1" style="flex:0 0 110px;min-width:90px"><button id="xa">Add time for everyone</button><span class="mu" id="xr" style="align-self:center"></span></div></div>
+<div class="card"><div class="bar"><select id="fc"><option value="">All classes</option></select><input id="q" placeholder="Search by name…"><button class="s" id="rf">Refresh</button></div>
+<div class="wrap"><table><thead><tr><th>Class</th><th>Name</th><th>Status</th><th>Warnings</th><th>Started</th><th>Last seen</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><p class="mu" id="cnt"></p></div>
+</div></main>
+<script>
+const URL_="https://script.google.com/macros/s/AKfycbyiKj3jysTKM8dONz8D9c8i8QrkO6SqEjjks5On-3crc3ODatSD-NBgbihtdhQa1cs/exec";
+const ROSTER={"TEST": ["Test User"], "W3": ["ادهم محمود محمد عبد العظيم", "باسم أسامة عبدالعال طه محمد منصور", "بدر محمد بدر اسماعيل عبد الجيد", "بلال محمد منير محمود", "عبد الرحمن سيد ثابت عبد الحكيم سيد", "فارس احمد سالم احمد السيد", "كيرلس اوميل وحيد لمعي حنا", "مازن هاني عبداللطيف مكاوي عبدالكريم", "محمد مصطفى عبدالعزيز عبدالغني مسعود", "يوسف مصطفى زكي محمد علي", "الاء إبراهيم يوسف يوسف محمد", "إيمان حمدي سيد أحمد أبواليزيد", "آستر ماجد عياد فرج الله عوض الله", "بسنت هشام صلاح محمد", "مريم صلاح علي قطب زهران", "هاجر مصطفى عبدالعاطي عبدالمجيد"], "W4": ["زياد احمد محمد عبد اللطيف", "سيف محمد صلاح السيد", "عمر محمد عبد المنعم درويش", "محمد عمرو عويس حسن", "مينا عصام عزت عزيز", "همام عبد الجواد مسلم همام", "ياسين محمد عبده محمد خلاف", "ياسين هشام حسن امام", "يوسف حاتم فايق فوزي بسطا", "حنان محمود عطيه فرج عبد الكريم", "رنا صلاح الدين رسلان محمد علي", "رؤى محمد احمد مصطفى", "صافيناز محمد نبيل حسين أحمد فهمي", "ملك عاطف غالب بشير سنوسي", "نور هاني فاروق محمد أبوهند", "يمنى اسامه احمد محمد احمد"]};
+let pw="",timer=null,last=null;
+const $=s=>document.querySelector(s);
+const call=async b=>{const r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({pw},b))});return r.json()};
+const hm=t=>t?new Date(t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}):"";
+const norm=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
+Object.keys(ROSTER).forEach(c=>$("#fc").appendChild(new Option(c,c)));
+function status(r,now){
+ if(!r)return["Not started","t-none","none"];
+ const age=(now-r.lastSeen)/1000;
+ if(r.state==="taking")return age<75?["Taking the exam","t-on","on"]:["Left / not responding ("+Math.max(1,Math.round(age/60))+" min)","t-off","off"];
+ if(r.state==="submitted")return["Submitted","t-done","done"];
+ if(r.state==="cancelled")return["Cancelled (left the page)","t-bad","bad"];
+ if(r.state==="allowed")return["Allowed to retake","t-none","allowed"];
+ return[r.state,"t-none","none"];
+}
+function render(){
+ if(!last)return;const j=last,map={};j.rows.forEach(r=>map[r.cls+"|"+r.name]=r);
+ const fc=$("#fc").value,q=norm($("#q").value.trim());
+ const cnt={none:0,on:0,off:0,done:0,bad:0,allowed:0},tb=$("#rows");tb.replaceChildren();let shown=0;
+ for(const cls of Object.keys(ROSTER)){if(fc&&fc!==cls)continue;for(const name of ROSTER[cls]){
+  if(q&&!norm(name).includes(q))continue;shown++;
+  const r=map[cls+"|"+name],[txt,cl,key]=status(r,j.now);cnt[key]++;
+  const tr=document.createElement("tr");
+  const cell=t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td);return td};
+  cell(cls);cell(name);const s=cell("");const sp=document.createElement("span");sp.className="tag "+cl;sp.textContent=txt;s.appendChild(sp);
+  cell(r?String(r.violations||0)+(r.vlog&&r.vlog.length?" ("+r.vlog.join(", ")+")":""):"");cell(r?hm(r.startedAt):"");cell(r?hm(r.lastSeen):"");
+  const a=cell("");
+  if(r&&(key==="on"||key==="off"||key==="done"||key==="bad")){
+   const re=key==="on"||key==="off";const b=document.createElement("button");b.className="s";b.textContent=re?"Allow re-entry":"Allow retake";
+   b.onclick=async()=>{if(!confirm((re?"Let "+name+" back into the same attempt?":"Allow "+name+" to take the exam again?")))return;b.disabled=true;await call({action:"allow",cls,name});load()};a.appendChild(b)}
+  tb.appendChild(tr)}}
+ const sum=$("#sum");sum.replaceChildren();
+ [["Taking now",cnt.on,"var(--ok)"],["Left / not responding",cnt.off,"var(--wa)"],["Submitted",cnt.done,"var(--ac)"],["Cancelled",cnt.bad,"var(--er)"],["Not started",cnt.none+cnt.allowed,"var(--bd)"]].forEach(([l,n,c])=>{const d=document.createElement("div");d.style.setProperty("--c",c);d.innerHTML="<b></b><span></span>";d.firstChild.textContent=n;d.lastChild.textContent=l;sum.appendChild(d)});
+ $("#cnt").textContent=shown+" student"+(shown===1?"":"s")+" shown";
+}
+async function load(){
+ let j;try{j=await call({action:"list"})}catch(e){$("#upd").textContent="(connection problem)";return false}
+ if(!j.ok){$("#msg").textContent=j.reason==="bad_password"?"Wrong password.":"Server error.";return false}
+ last=j;$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#upd").textContent="updated "+new Date().toLocaleTimeString();render();return true;
+}
+$("#in").onclick=async()=>{pw=$("#pw").value;$("#msg").textContent="Checking…";if(await load()){loadX();clearInterval(timer);timer=setInterval(load,10000)}};
+$("#pw").onkeydown=e=>{if(e.key==="Enter")$("#in").click()};
+const showX=x=>{$("#xt").textContent="Extra time given so far: "+x+" min (exam length "+(60+x)+" min)"};
+async function loadX(){try{const j=await call({action:"cfg"});if(j&&j.ok&&j.extra!==undefined)showX(j.extra);else $("#xt").textContent="Extra time: server not updated yet (see instructions)"}catch(e){}}
+$("#xa").onclick=async()=>{const m=parseInt($("#xm").value,10);if(!m||m<-60||m>120){$("#xr").textContent="Enter a number of minutes between -60 and 120.";return}
+ if(!confirm((m>0?"Add ":"Remove ")+Math.abs(m)+" minutes "+(m>0?"to":"from")+" ALL students?"))return;
+ $("#xa").disabled=true;$("#xr").textContent="Sending…";
+ try{const j=await call({action:"addtime",minutes:m});if(j&&j.ok){showX(j.extra);$("#xr").textContent="Done. Students get it within 25 seconds."}else $("#xr").textContent=j&&j.reason==="bad_password"?"Wrong password.":"Server could not add time (update the Apps Script first)."}catch(e){$("#xr").textContent="Connection problem. Try again."}
+ $("#xa").disabled=false};
+$("#fc").onchange=render;$("#q").oninput=render;$("#rf").onclick=load;
+</script></body></html>

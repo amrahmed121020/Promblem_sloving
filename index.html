@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C++ Problem Solving Quiz</title>
+<style>
+:root{--bg:#f4f6fc;--card:#fff;--tx:#101828;--mu:#667085;--bd:#e4e8f1;--ac:#6366f1;--ac2:#a855f7;--ed:#0b1020;--edt:#e6edf7;--ok:#16a34a;--er:#dc2626;--wa:#ea580c;--sh:0 12px 32px -14px rgba(60,70,140,.28);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e16;--card:#141926;--tx:#eef1f8;--mu:#9aa4b8;--bd:#252c3d;--ac:#818cf8;--ac2:#c084fc;--sh:0 12px 32px -14px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e16;--card:#141926;--tx:#eef1f8;--mu:#9aa4b8;--bd:#252c3d;--ac:#818cf8;--ac2:#c084fc;--sh:0 12px 32px -14px rgba(0,0,0,.7);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 420px at 8% -8%,rgba(99,102,241,.2),transparent),radial-gradient(700px 420px at 100% 0,rgba(168,85,247,.16),transparent),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 18px -12px rgba(0,0,0,.3)}
+h1{font-size:17px;margin:0;display:flex;align-items:center;gap:10px;font-weight:700}
+.logo{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:10px;padding:3px 10px;font:700 13px ui-monospace,monospace;box-shadow:0 6px 14px -6px var(--ac)}
+#timer{font:700 20px ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:3px 14px;color:var(--ac)}
+#timer.warn{color:var(--wa);border-color:var(--wa);animation:pu 1.2s infinite}@keyframes pu{50%{opacity:.55}}
+main{max-width:920px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:var(--sh)}
+.hero{text-align:center;padding:44px 22px;background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(168,85,247,.1)),var(--card)}
+.hero h2{font-size:32px;margin:0 0 4px;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}.chip{background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:2px 14px;font-weight:600;font-size:13px;color:var(--mu)}
+.hero ul{display:inline-block;text-align:left;color:var(--mu);margin:6px 0 16px;padding:0;list-style:none;font-size:14px}.hero li::before{content:"✓ ";color:var(--ok);font-weight:700}.hero li b{color:var(--wa)}
+h2{font-size:20px;margin:6px 0 8px}
+p{margin:6px 0}.mu{color:var(--mu);font-size:14px}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+.tab{flex:0 0 auto;width:46px;height:46px;border-radius:50%;padding:0;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:700 16px inherit;cursor:pointer;position:relative;box-shadow:var(--sh);transition:transform .15s}
+.tab:hover{transform:translateY(-2px)}.tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.tab.has::after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:var(--ok);border:2px solid var(--card)}
+.prog{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+.badge{display:inline-block;font:700 12px inherit;padding:3px 12px;border-radius:99px;background:rgba(99,102,241,.12);color:var(--ac);margin-bottom:4px}
+.lbl{font-weight:700;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-top:14px}
+pre{margin:4px 0;white-space:pre-wrap;word-break:break-word;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.ex{background:var(--bg);border-left:4px solid var(--ac);border-radius:10px;padding:10px 14px}
+.edwrap{margin-top:16px;border-radius:14px;border:1px solid #1f2740;background:var(--ed);box-shadow:var(--sh)}
+.edbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:rgba(255,255,255,.05);color:#8d99b3;font:12px ui-monospace,monospace;border-radius:14px 14px 0 0}
+.edbar span:first-child::before{content:"● ● ●";letter-spacing:2px;color:#ff6b6b;margin-right:10px}
+.ed{height:180px}textarea.code{display:block;width:100%;min-height:200px;background:var(--ed);color:var(--edt);border:0;padding:12px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;outline:0}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:640px){.io{grid-template-columns:1fr}}
+.io textarea,.out{width:100%;min-height:96px;max-height:260px;overflow:auto;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.out.ok{border-color:var(--ok);background:rgba(22,163,74,.07)}.out.err{border-color:var(--er);background:rgba(220,38,38,.07)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:12px;padding:11px 22px;font:700 15px inherit;cursor:pointer;box-shadow:0 8px 18px -8px var(--ac);transition:transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none}.btn:disabled{opacity:.5;cursor:default}
+select,input[type=password]{padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:16px inherit;width:100%;max-width:360px;margin:6px 0;display:block;margin-left:auto;margin-right:auto}
+.stat{padding:13px 16px;border-radius:12px;font-weight:600;margin:12px 0}.stat.wait{background:rgba(234,88,12,.12);color:var(--wa)}.stat.ok{background:rgba(22,163,74,.12);color:var(--ok)}.stat.bad{background:rgba(220,38,38,.12);color:var(--er)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}@keyframes sp{to{transform:rotate(360deg)}}
+#warn{position:fixed;inset:0;background:rgba(5,8,20,.65);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}#warn.hide{display:none}.wbox{background:var(--card);border-radius:20px;padding:26px;max-width:430px;border:2px solid var(--wa);box-shadow:var(--sh)}.bad{color:var(--er)}
+.hide{display:none}
+
+body{background:radial-gradient(1100px 520px at 8% -10%,rgba(91,91,240,.16),transparent 60%),radial-gradient(900px 520px at 100% 0,rgba(139,92,246,.14),transparent 55%),var(--bg);background-attachment:fixed}
+header{background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo{padding:3px 10px;box-shadow:0 4px 12px rgba(91,91,240,.35)}
+#timer{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--ac),var(--ac2)) border-box;border:2px solid transparent;border-radius:999px;padding:3px 16px}
+.card{border-radius:22px;box-shadow:0 10px 34px rgba(30,40,100,.08);padding:22px;animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:48px 20px;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--ac) 9%,var(--card)))}
+.hero .big{font-size:52px;line-height:1;margin-bottom:6px}
+.hero h2{font-size:30px;margin-bottom:4px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero ul{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px 16px 12px 34px;margin:14px 0 18px}
+select,input[type=text]{border-radius:12px;padding:13px;width:100%;max-width:360px}
+select:focus{outline:2px solid var(--ac)}
+.tabs{gap:10px}.tab{border-radius:14px;min-width:50px;padding:9px 16px;box-shadow:0 2px 8px rgba(30,40,100,.06);transition:transform .15s}
+.tab:hover{transform:translateY(-2px)}.tab.on{box-shadow:0 8px 20px rgba(91,91,240,.35)}
+.prog{height:8px;border-radius:8px}
+.badge{background:linear-gradient(135deg,rgba(91,91,240,.14),rgba(139,92,246,.14));color:var(--ac);border:0;padding:3px 12px}
+h2{font-size:22px;letter-spacing:-.01em}.lbl{color:var(--ac)}
+.ex{border-left-width:4px;background:color-mix(in srgb,var(--ac) 7%,var(--bg));border-radius:10px}
+.edwrap{border-radius:18px;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 36px rgba(10,15,40,.28)}
+.edbar{border-radius:18px 18px 0 0;padding:8px 14px}
+.edbar span:first-child::before{content:"● ● ● ";color:#475569;letter-spacing:2px;margin-right:6px}
+.ed{border-radius:0 0 18px 18px;overflow:hidden}
+.btn{border-radius:12px;box-shadow:0 8px 18px rgba(91,91,240,.28);transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 24px rgba(91,91,240,.36)}
+.btn.sec{box-shadow:none}.io textarea,.out{border-radius:12px}.stat{border-radius:14px}
+#fsask{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}#fsask.hide{display:none}
+.card,.edwrap,.ed,main,body{transform:none!important;filter:none!important;will-change:auto!important;perspective:none!important}
+</style>
+</head>
+<body>
+<header><h1><span class="logo">C++</span>Problem Solving Quiz</h1><div id="timer">60:00</div></header>
+<main>
+<div class="card hero" id="start">
+<h2>C++ Problem Solving</h2>
+<div class="chips"><span class="chip"><b id="cnt">–</b> problems</span><span class="chip">60 minutes</span><span class="chip">Live Run</span></div>
+<ul><li>The timer starts when you press Start.</li><li>Code is auto-submitted when time runs out.</li><li>Your draft is kept if you refresh.</li><li>Run checks your code against your own input.</li><li><b>Do not leave this page.</b> Leaving once gives a warning. Leaving twice cancels your exam.</li></ul><br>
+<select id="cls"><option value="">Select your class</option><option>W3</option><option>W4</option><option value="TEST">TEST (instructor)</option></select><br>
+<select id="nm" disabled><option value="">Select your name</option></select><br>
+<p id="smsg" class="mu"></p>
+<button class="btn" id="go">Start quiz</button>
+</div>
+<div id="quiz" class="hide">
+<div class="prog"><i id="pb"></i></div>
+<div class="tabs" id="tabs"></div>
+<div id="pane"></div>
+<div class="row" style="justify-content:space-between"><button class="btn sec" id="prev">← Previous</button><button class="btn sec" id="next">Next →</button></div>
+</div>
+<div id="res" class="card res hide"></div>
+<div id="foot" class="hide row" style="justify-content:center"><button class="btn" id="sub">Submit</button></div>
+</main>
+<div id="fsask" class="hide"><div class="wbox"><h2>Exam mode</h2><p>The exam must stay in <b>full screen</b>. Press the button to continue. Your time is still running.</p><button class="btn" id="fsok">Continue in full screen</button></div></div>
+<div id="warn" class="hide"><div class="wbox"><h2>⚠ Warning 1 of 2</h2><p>You left the exam page. If you leave it <b>one more time</b>, your exam will be <b>cancelled</b> and your current code will be submitted automatically.</p><button class="btn" id="wok">I understand</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script>
+// Paste your Google Apps Script web app URL between the quotes to enable upload to Drive.
+const UPLOAD_URL="https://script.google.com/macros/s/AKfycbyiKj3jysTKM8dONz8D9c8i8QrkO6SqEjjks5On-3crc3ODatSD-NBgbihtdhQa1cs/exec";
+const ROSTER={"TEST": ["Test User"], "W3": ["ادهم محمود محمد عبد العظيم", "باسم أسامة عبدالعال طه محمد منصور", "بدر محمد بدر اسماعيل عبد الجيد", "بلال محمد منير محمود", "عبد الرحمن سيد ثابت عبد الحكيم سيد", "فارس احمد سالم احمد السيد", "كيرلس اوميل وحيد لمعي حنا", "مازن هاني عبداللطيف مكاوي عبدالكريم", "محمد مصطفى عبدالعزيز عبدالغني مسعود", "يوسف مصطفى زكي محمد علي", "الاء إبراهيم يوسف يوسف محمد", "إيمان حمدي سيد أحمد أبواليزيد", "آستر ماجد عياد فرج الله عوض الله", "بسنت هشام صلاح محمد", "مريم صلاح علي قطب زهران", "هاجر مصطفى عبدالعاطي عبدالمجيد"], "W4": ["زياد احمد محمد عبد اللطيف", "سيف محمد صلاح السيد", "عمر محمد عبد المنعم درويش", "محمد عمرو عويس حسن", "مينا عصام عزت عزيز", "همام عبد الجواد مسلم همام", "ياسين محمد عبده محمد خلاف", "ياسين هشام حسن امام", "يوسف حاتم فايق فوزي بسطا", "حنان محمود عطيه فرج عبد الكريم", "رنا صلاح الدين رسلان محمد علي", "رؤى محمد احمد مصطفى", "صافيناز محمد نبيل حسين أحمد فهمي", "ملك عاطف غالب بشير سنوسي", "نور هاني فاروق محمد أبوهند", "يمنى اسامه احمد محمد احمد"]};
+let EXTRA=0,BASE=0;const MIN=60,CDN="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min";
+let P=[];
+const loadP=cls=>new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="problems-"+(cls==="TEST"?"W3":cls)+".js?v="+Date.now();sc.onload=()=>{P=window.PROBLEMS||[];P.length?ok():no(new Error("empty"))};sc.onerror=()=>no(new Error("load"));document.head.appendChild(sc)});
+const $=s=>document.querySelector(s);
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+try{if(/[?&]reset/.test(location.search)){["qstart","qname"].forEach(k=>localStorage.removeItem(k));for(let i=0;i<10;i++){localStorage.removeItem("draft"+i);localStorage.removeItem("in"+i)}history.replaceState(null,"",location.pathname)}}catch(e){}
+let done=false,timerId=null,end=0,E=[],ins=[],cur=0,tabs=[],M=null;
+
+const KW="int long double float char bool void auto const static struct class public private template typename namespace using return if else for while do switch case break continue true false nullptr new delete sizeof unsigned signed short enum typedef".split(" ");
+const FN="cout cin endl cerr vector string map set unordered_map unordered_set queue priority_queue stack deque pair make_pair push_back emplace_back pop_back push pop top front back size empty begin end clear insert erase find count sort reverse swap min max abs gcd lcm accumulate lower_bound upper_bound binary_search iota fill memset to_string stoi stoll cout cin cerr endl INT_MAX INT_MIN LLONG_MAX sqrt pow ceil floor".split(" ");
+const SN=[["for","for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {\n\t$0\n}"],["foreach","for (auto& ${1:x} : ${2:v}) {\n\t$0\n}"],["while","while (${1:cond}) {\n\t$0\n}"],["if","if (${1:cond}) {\n\t$0\n}"],["ifelse","if (${1:cond}) {\n\t$2\n} else {\n\t$0\n}"],["main","int main() {\n\t$0\n\treturn 0;\n}"],["fastio","ios::sync_with_stdio(false);\ncin.tie(nullptr);"],["tc","int t;\ncin >> t;\nwhile (t--) {\n\t$0\n}"],["inc","#include <bits/stdc++.h>\nusing namespace std;\n"],["vec","vector<${1:int}> ${2:v}${3:;}"],["vec2","vector<vector<${1:int}>> ${2:g}(${3:n}, vector<${1:int}>(${4:m}));"],["class","class Solution {\npublic:\n\t$0\n};"],["sort","sort(${1:v}.begin(), ${1:v}.end());"],["cout","cout << ${1:x} << endl;"],["cin","cin >> ${1:x};"],["struct","struct ${1:Name} {\n\t$0\n};"],["lambda","auto ${1:f} = [&](${2:int x}) {\n\t$0\n};"]];
+
+window.MonacoEnvironment={getWorkerUrl:()=>"data:text/javascript;charset=utf-8,"+encodeURIComponent("self.MonacoEnvironment={baseUrl:'"+CDN+"/'};importScripts('"+CDN+"/vs/base/worker/workerMain.js');")};
+function setupMonaco(m){
+ M=m;
+ const RULES=[[/^for \($/,"int i = 0; i < n; i++) {"],[/^for \(int (\w+) = 0;$/,m=>" "+m[1]+" < n; "+m[1]+"++) {"],[/^for \(int (\w+) = 0; \1 < \w+;$/,m=>" "+m[1]+"++) {"],[/^for \(int (\w+) = 0; \1 < \w+; \1\+\+\)$/,()=>" {"],[/^(while|if|else if) \($/,"cond) {"],[/^int main\($/,") {"],[/^#include <?$/,"bits/stdc++.h>"],[/^using namespace$/," std;"],[/^cin$/," >> "],[/^cout$/," << "],[/^(cout << .*[^;\s<])$/,m=>/endl$/.test(m[1])?";":" << endl;"],[/^return$/," 0;"],[/^ios::sync_with_stdio\($/,"false);\ncin.tie(nullptr);"],[/^vector<$/,"int> "],[/^(long)$/," long "],[/^class Solution$/," {\npublic:\n    "],[/^sort\($/,"v.begin(), v.end());"]];
+ m.languages.registerInlineCompletionsProvider("cpp",{provideInlineCompletions(model,pos){
+  const full=model.getLineContent(pos.lineNumber),line=full.slice(0,pos.column-1),pre=line.trimStart(),post=full.slice(pos.column-1);
+  if(pre.length<2||!/^[)\]}"']*$/.test(post))return{items:[]};
+  let t=null;
+  for(const [re,r] of RULES){const x=re.exec(pre);if(x){t=typeof r==="function"?r(x):r;break}}
+  if(t===null&&pre.length>=4){const L=model.getLinesContent();for(let i=pos.lineNumber-2;i>=0;i--){const l=L[i].trimStart();if(l.length>pre.length&&l.startsWith(pre)){t=l.slice(pre.length);break}}}
+  if(!t)return{items:[]};
+  if(post){const k=t.indexOf(post);t=k>=0?t:t+post}
+  return{items:[{insertText:t,range:new m.Range(pos.lineNumber,pos.column,pos.lineNumber,pos.column+post.length)}]}},freeInlineCompletions(){}});
+ m.languages.registerCompletionItemProvider("cpp",{triggerCharacters:[],provideCompletionItems(model,pos){
+  const w=model.getWordUntilPosition(pos),range={startLineNumber:pos.lineNumber,endLineNumber:pos.lineNumber,startColumn:w.startColumn,endColumn:w.endColumn};
+  const K=m.languages.CompletionItemKind,R=m.languages.CompletionItemInsertTextRule.InsertAsSnippet;
+  const L=[
+   ...[["if","if (${1}) {\n\t$0\n}"],["for","for (${1}) {\n\t$0\n}"],["while","while (${1}) {\n\t$0\n}"],["else","else {\n\t$0\n}"]].map(x=>({label:x[0],kind:K.Keyword,insertText:x[1],insertTextRules:R,range})),
+   ...KW.filter(x=>!["if","for","while","else"].includes(x)).map(x=>({label:x,kind:K.Keyword,insertText:x,range})),
+   ...FN.map(x=>({label:x,kind:K.Function,insertText:x,range}))];
+  L.forEach((x,i)=>{x.sortText=String(i).padStart(3,"0")});return{suggestions:L}}});
+}
+function mkEditor(host,i,ta,onchg){
+ const init=ld("draft"+i)||"";
+ if(M){
+  const ed=M.editor.create(host,{value:init,language:"cpp",theme:"vs-dark",fontSize:14,minimap:{enabled:false},automaticLayout:true,scrollBeyondLastLine:false,scrollbar:{alwaysConsumeMouseWheel:false},fixedOverflowWidgets:true,inlineSuggest:{enabled:false},suggest:{preview:false,showStatusBar:false,maxVisibleSuggestions:8},tabSize:4,insertSpaces:true,quickSuggestions:{other:true,comments:false,strings:false},suggestOnTriggerCharacters:true,wordBasedSuggestions:"currentDocument",snippetSuggestions:"none",acceptSuggestionOnEnter:"smart",bracketPairColorization:{enabled:true},autoClosingBrackets:"always",autoIndent:"full",formatOnType:true,lineNumbersMinChars:3,padding:{top:8},fontLigatures:true});
+  ed.onDidChangeModelContent(()=>{sv("draft"+i,ed.getValue());onchg()});
+  const grow=()=>{host.style.height=Math.max(180,Math.min(ed.getContentHeight()+24,720))+"px";ed.layout()};ed.onDidContentSizeChange(grow);grow();
+  return{get:()=>ed.getValue(),ro:()=>ed.updateOptions({readOnly:true}),run:f=>ed.addCommand(M.KeyMod.CtrlCmd|M.KeyCode.Enter,f)}}
+ ta.hidden=false;host.hidden=true;ta.value=init;
+ ta.addEventListener("input",()=>{sv("draft"+i,ta.value);onchg()});
+ ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();document.execCommand("insertText",false,"    ")}});
+ return{get:()=>ta.value,ro:()=>{ta.disabled=true},run:f=>ta.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();f()}})}
+}
+
+const INC=["iostream","vector","queue","algorithm","numeric","string","map","set","unordered_map","unordered_set","stack","deque","climits","cmath","functional","cstring"].map(h=>"#include <"+h+">\n").join("")+"using namespace std;\n#line 1\n";
+function wrap(code,i){
+ if(/\bmain\s*\(/.test(code)||!P[i]||!P[i].h)return{code,wrapped:false};
+ const c=/class\s+Solution/.test(code)?"Solution().":"";
+ const pv="void pv(const vector<int>&a){cout<<'[';for(size_t i=0;i<a.size();i++)cout<<(i?\",\":\"\")<<a[i];cout<<']';}\n";
+ return{code:INC+code+"\n"+pv+P[i].h.split("{C}").join(c)+"\n",wrapped:true};
+}
+async function post(u,b){const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);return r.json()}
+const INFRA=/OCI runtime|crun|Resource temporarily unavailable|clone:|cannot allocate|internal error|try again later|rate limit|too many/i;
+async function viaWandbox(code,stdin){
+ const r=await post("https://wandbox.org/api/compile.json",{compiler:"gcc-head",code,stdin,"compiler-option-raw":"-std=c++17"});
+ const all=(r.compiler_error||"")+(r.program_error||"")+(r.program_output||"");
+ if(INFRA.test(all)&&!r.program_output)throw new Error("busy");
+ if(r.compiler_error&&r.status!=="0"&&!r.program_output&&!r.program_error)return{ok:false,t:"Compile error",o:r.compiler_error};
+ return{ok:r.status==="0",t:r.status==="0"?"":"Runtime error",o:(r.program_output||"")+(r.program_error||"")+(r.status!=="0"&&!r.program_error?"\nExit code "+r.status:"")};
+}
+async function viaJudge0(code,stdin){
+ const r=await post("https://ce.judge0.com/submissions?base64_encoded=false&wait=true",{source_code:code,language_id:54,stdin,compiler_options:"-std=c++17"});
+ if(r.status&&(r.status.id===13||INFRA.test(r.message||"")))throw new Error("busy");
+ if(r.compile_output)return{ok:false,t:"Compile error",o:r.compile_output};
+ const ok=r.status&&r.status.id===3;
+ return{ok,t:ok?"":(r.status?r.status.description:"Error"),o:(r.stdout||"")+(r.stderr||"")+(r.message||"")};
+}
+async function exec(code,stdin){
+ const f1=(parseInt(SID.slice(-1),36)%2)?viaJudge0:viaWandbox,f2=f1===viaJudge0?viaWandbox:viaJudge0,order=[f1,f2,f1,f2];let last;
+ for(let i=0;i<order.length;i++){
+  try{return await order[i](code,stdin)}catch(e){last=e;await new Promise(r=>setTimeout(r,(i<2?500:2000)+Math.random()*2500))}
+ }
+ throw last||new Error("busy");
+}
+const RUN_GAP=8000,runCache=new Map();let lastRun=0;
+// ---- local compiler: real clang + lld (WebAssembly) in a Web Worker, one per student ----
+const L={w:null,state:"idle",pct:0,pend:new Map(),id:0,waiters:[]};
+function localStart(){
+ if(L.w||L.state==="failed"||typeof Worker==="undefined"||!window.WebAssembly||typeof DecompressionStream==="undefined"){if(!L.w&&L.state!=="failed")L.state="failed";return}
+ try{
+  const w=new Worker("cpp/cppworker.js");L.w=w;L.state="loading";L.pct=0;
+  w.onmessage=e=>{const m=e.data;
+   if(m.type==="progress")L.pct=m.pct;
+   else if(m.type==="ready"){L.state="ready";L.waiters.splice(0).forEach(f=>f(true))}
+   else if(m.type==="initerror"){L.state="failed";L.waiters.splice(0).forEach(f=>f(false))}
+   else if(m.type==="compiled"){const p=L.pend.get(m.id);if(p&&p.onCompiled)p.onCompiled()}
+   else if(m.type==="result"){const p=L.pend.get(m.id);if(p){L.pend.delete(m.id);p.done(m)}}};
+  w.onerror=()=>{if(L.state==="loading"){L.state="failed";L.waiters.splice(0).forEach(f=>f(false))}};
+  w.postMessage({type:"init"});
+ }catch(e){L.state="failed"}
+}
+function localReset(){try{L.w&&L.w.terminate()}catch(e){}L.w=null;L.state="idle";L.pend.clear();localStart()}
+async function viaLocal(code,stdin,onStatus){
+ localStart();
+ if(L.state==="failed")throw new Error("nolocal");
+ if(L.state!=="ready"){
+  const tm=setInterval(()=>onStatus("Preparing the compiler… "+L.pct+"% (only the first time, about 30 MB)"),400);onStatus("Preparing the compiler… "+L.pct+"% (only the first time, about 30 MB)");
+  const ok=await new Promise(r=>{L.waiters.push(r);if(L.state==="ready")r(true);if(L.state==="failed")r(false)});
+  clearInterval(tm);if(!ok)throw new Error("nolocal");
+ }
+ onStatus("Compiling…");
+ return new Promise(resolve=>{
+  const id=++L.id;let timer=setTimeout(kill,90000);
+  function kill(){localReset();resolve({ok:false,t:"Time limit exceeded",o:"Your program ran for more than 10 seconds. Check for an infinite loop."})}
+  L.pend.set(id,{onCompiled(){clearTimeout(timer);onStatus("Running…");timer=setTimeout(kill,10000)},done(m){clearTimeout(timer);
+   if(m.stage==="compile")resolve({ok:false,t:"Compile error",o:m.stderr});
+   else{const o=m.stdout+(m.stderr?(m.stdout&&!m.stdout.endsWith("\n")?"\n":"")+m.stderr:"");resolve({ok:m.ok,t:m.ok?"":"Runtime error (exit code "+m.exitCode+")",o:o})}}});
+  L.w.postMessage({type:"run",id,code,stdin});
+ });
+}
+async function run(i,btn,out){
+ const code=E[i].get().trim();
+ if(!code){out.className="out";out.textContent="Write some code first.";return}
+ const key=i+"|"+code+"|"+ins[i].value,hit=runCache.get(key);
+ if(hit){out.className="out "+(hit.ok?"ok":"err");out.textContent=hit.text;return}
+ const w=wrap(code,i),show=r=>{out.className="out "+(r.ok?"ok":"err");out.textContent=(r.t?r.t+":\n":"")+(r.o.trim()===""&&r.ok?"(no output)":r.o);runCache.set(key,{ok:r.ok,text:out.textContent})};
+ if(btn.disabled)return;
+ btn.disabled=true;btn.textContent="Running…";out.className="out";
+ try{
+  try{show(await viaLocal(w.code,ins[i].value,t=>{out.className="out";out.textContent=t}));btn.disabled=false;btn.textContent="▶ Run";return}
+  catch(e){if(!e||e.message!=="nolocal")throw e}
+  // fallback: shared online compilers (only if this browser cannot run the local one)
+  const wait=Math.ceil((lastRun+RUN_GAP-Date.now())/1000);
+  if(wait>0){out.className="out";out.textContent="Please wait "+wait+" seconds before running again (online compiler).";}
+  else{lastRun=Date.now();out.className="out";out.textContent="Compiling and running (online)…";show(await exec(w.code,ins[i].value))}
+ }catch(e){out.className="out err";out.textContent="Could not run your code ("+(e&&e.message?e.message:"error")+"). Try again in a few seconds."}
+ btn.disabled=false;btn.textContent="▶ Run";
+}
+
+function build(){
+ const pane=$("#pane"),tb=$("#tabs");
+ P.forEach((p,i)=>{
+  const t=document.createElement("button");t.className="tab";t.textContent=i+1;t.onclick=()=>show(i);tb.appendChild(t);tabs.push(t);
+  const c=document.createElement("div");c.className="card hide";
+  const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;c.appendChild(e);return e};
+  add("span",p.lv,"badge");add("h2",(i+1)+". "+p.t);add("p",p.d);
+  add("div","Input","lbl");add("pre",p.i);
+  add("div","Output","lbl");add("pre",p.o);
+  add("div","Example","lbl");add("pre",p.x,"ex");
+  const w=document.createElement("div");w.className="edwrap";
+  const bar=document.createElement("div");bar.className="edbar";bar.innerHTML="<span>solution.cpp</span><span>Ctrl + Enter to run</span>";
+  const host=document.createElement("div");host.className="ed";
+  const ta=document.createElement("textarea");ta.className="code";ta.hidden=true;ta.spellcheck=false;
+  w.append(bar,host,ta);c.appendChild(w);
+  const io=document.createElement("div");io.className="io";
+  const a=document.createElement("div"),b=document.createElement("div");
+  const l1=document.createElement("div");l1.className="lbl";l1.textContent="Your input (stdin)";
+  const l2=document.createElement("div");l2.className="lbl";l2.textContent="Output";
+  const sin=document.createElement("textarea");sin.value=ld("in"+i)||p.s;sin.spellcheck=false;sin.oninput=()=>sv("in"+i,sin.value);
+  const out=document.createElement("pre");out.className="out";out.textContent="Press Run to see the output.";
+  a.append(l1,sin);if(p.f){const f=document.createElement("div");f.className="mu";f.textContent=p.f;a.appendChild(f)}b.append(l2,out);io.append(a,b);c.appendChild(io);
+  const r=document.createElement("div");r.className="row";
+  const rb=document.createElement("button");rb.className="btn";rb.textContent="▶ Run";rb.onclick=()=>run(i,rb,out);
+  r.append(rb);c.appendChild(r);
+  pane.appendChild(c);ins.push(sin);
+  E.push(mkEditor(host,i,ta,mark));E[i].run(()=>rb.click())});
+ mark();show(0);
+}
+function mark(){let n=0;E.forEach((t,i)=>{const h=t.get().trim().length>0;tabs[i].classList.toggle("has",h);if(h)n++});$("#pb").style.width=(n/P.length*100)+"%"}
+function show(i){cur=i;[...$("#pane").children].forEach((c,j)=>c.classList.toggle("hide",j!==i));tabs.forEach((t,j)=>t.classList.toggle("on",j===i));$("#prev").disabled=i===0;$("#next").disabled=i===P.length-1;tabs[i].scrollIntoView({block:"nearest",inline:"center"})}
+
+
+const SID=(()=>{let v=ld("qsid");if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);sv("qsid",v)}return v})();
+let who={cls:"",name:""},viol=0,vlog=[],lastV=0,running=false,hb=null,uploading=false,pendingWarn=false;
+const api=async b=>{const r=await fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({cls:who.cls,name:who.name,sid:SID},b))});return r.json()};
+const smsg=t=>{$("#smsg").textContent=t};
+const CLR=()=>{try{["qstart","qdone","qwho","qviol","qvlog","qextra"].forEach(k=>localStorage.removeItem(k));for(let i=0;i<10;i++){localStorage.removeItem("draft"+i);localStorage.removeItem("in"+i)}}catch(e){}};
+
+const goFS=()=>{try{const e=document.documentElement,r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(r&&r.catch)r.catch(()=>{})}catch(x){}};
+const leaveFS=()=>{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(x){}};
+function fmt(reason){
+ const L=["// Student: "+who.name,"// Class: "+who.cls,"// Times the student left the exam page: "+viol+(vlog.length?" ("+vlog.join(", ")+")":"")];
+ if(reason==="cancel")L.unshift("// !!! EXAM CANCELLED: the student left the exam page twice. The code below is what was written until then.");
+ if(reason==="time")L.push("// Submitted automatically because time ran out.");
+ return L.join("\n")+"\n\n"+P.map((p,i)=>"// ===== Problem "+(i+1)+": "+p.t+" =====\n"+(E[i].get().trim()||"// (no answer)")).join("\n\n");
+}
+async function upload(st,rt,reason){
+ rt.hidden=true;uploading=true;st.className="stat wait";st.replaceChildren();
+ const sp=document.createElement("span");sp.className="spin";st.append(sp," Uploading your answers… please keep this page open.");
+ for(let k=0;k<4;k++){
+  try{const j=await api({action:"submit",code:fmt(reason),cancelled:reason==="cancel",violations:viol});
+   if(j.ok){uploading=false;st.className="stat ok";st.textContent="✓ Uploaded successfully. You can close this page now.";return}}catch(e){}
+  await new Promise(r=>setTimeout(r,2000*(k+1)));
+ }
+ uploading=false;st.className="stat bad";st.textContent="Upload failed. Check your internet and press Retry. Do not close this page.";rt.hidden=false;
+}
+function submit(reason){
+ if(done)return;done=true;running=false;clearInterval(timerId);clearInterval(hb);sv("qdone","1");leaveFS();$("#fsask").classList.add("hide");
+ const text=fmt(reason);
+ E.forEach(t=>t.ro());$("#foot").classList.add("hide");$("#quiz").classList.add("hide");$("#warn").classList.add("hide");
+ const r=$("#res");r.classList.remove("hide");r.replaceChildren();
+ const h=document.createElement("h2");h.textContent=reason==="cancel"?"Your exam was cancelled":reason==="time"?"Time is up. Your code was submitted.":"Submitted. Good job!";if(reason==="cancel")h.className="bad";r.appendChild(h);
+ if(reason==="cancel"){const p=document.createElement("p");p.className="mu";p.textContent="You left the exam page twice. The code you wrote so far is being submitted with a note about this.";r.appendChild(p)}
+ const st=document.createElement("div");st.className="stat wait";
+ const rt=document.createElement("button");rt.className="btn sec";rt.textContent="Retry upload";rt.hidden=true;rt.onclick=()=>upload(st,rt,reason);
+ const pre=document.createElement("pre");pre.textContent=text;
+ const row=document.createElement("div");row.className="row";
+ const b=document.createElement("button");b.className="btn sec";b.textContent="Copy all code";
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(text)}catch(e){const s=getSelection(),g=document.createRange();g.selectNodeContents(pre);s.removeAllRanges();s.addRange(g);document.execCommand("copy")}b.textContent="Copied"};
+ const d=document.createElement("button");d.className="btn sec";d.textContent="Download .cpp";
+ d.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=(who.cls+"_"+who.name).replace(/\s+/g,"_")+".cpp";a.click()};
+ row.append(b,d,rt);r.append(st,row,pre);r.scrollIntoView();
+ upload(st,rt,reason);
+}
+function beat(){api({action:"beat",violations:viol,vlog}).catch(()=>{})}
+function viol1(){
+ if(!running||done)return;const n=Date.now();if(n-lastV<1500)return;lastV=n;
+ viol++;sv("qviol",String(viol));vlog.push(new Date().toTimeString().slice(0,8));sv("qvlog",JSON.stringify(vlog));
+ if(viol>=2){submit("cancel");return}
+ beat();pendingWarn=true;if(!document.hidden)showWarn();
+}
+function showWarn(){if(!pendingWarn||done||!running)return;pendingWarn=false;$("#warn").classList.remove("hide")}
+function tick(){
+ const l=end-Date.now();
+ if(l<=0){$("#timer").textContent="00:00";submit("time");return}
+ const m=Math.floor(l/60000),s=Math.floor(l/1000)%60;
+ const t=$("#timer");t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ t.className=l<300000?"warn":"";
+}
+function begin(){
+ $("#start").classList.add("hide");$("#quiz").classList.remove("hide");$("#foot").classList.remove("hide");
+ build();running=true;tick();timerId=setInterval(tick,1000);hb=setInterval(()=>{beat();syncCfg()},25000);beat();syncCfg();
+}
+function calcEnd(){end=BASE+(MIN+EXTRA)*60000}
+function setClock(j){BASE=j.startedAt-(j.now-Date.now());calcEnd()}
+function toast(t){let e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";e.style.cssText="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;background:#16a34a;color:#fff;font:700 15px system-ui,sans-serif;padding:10px 20px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3)";document.body.appendChild(e)}e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>{e.style.display="none"},9000)}
+function setExtra(x,quiet){x=Number(x);if(!isFinite(x)||x<0||x===EXTRA)return;const d=x-EXTRA;EXTRA=x;sv("qextra",String(x));calcEnd();if(running&&!done){tick();if(!quiet&&d>0)toast("The instructor added "+d+" minute"+(d===1?"":"s")+" to your time.")}}
+async function syncCfg(){if(done)return;try{const j=await api({action:"cfg"});if(j&&j.ok&&j.extra!==undefined)setExtra(j.extra)}catch(e){}}
+async function start(){
+ const cls=$("#cls").value,nm=$("#nm").value;if(!cls||!nm){smsg("Choose your class and your name first.");return}
+ who={cls,name:nm};smsg("Checking…");$("#go").disabled=true;if(document.fullscreenEnabled)goFS();
+ try{await loadP(cls)}catch(e){leaveFS();smsg("Could not load the questions. Check your internet and try again.");$("#go").disabled=false;return}
+ let j;try{j=await api({action:"start"})}catch(e){leaveFS();smsg("Could not reach the server. Check your internet and try again.");$("#go").disabled=false;return}
+ $("#go").disabled=false;
+ if(!j.ok){leaveFS();smsg(j.reason==="in_use"?"You already entered this exam. Ask your instructor to allow you in again.":j.reason==="submitted"?"You already submitted this exam. Ask your instructor if you need another attempt.":j.reason==="cancelled"?"Your exam was cancelled earlier. Ask your instructor to allow another attempt.":"Could not start. Try again.");return}
+ if(j.fresh){CLR();viol=0;vlog=[]}
+ sv("qwho",JSON.stringify(who));sv("qstart",String(j.startedAt));sv("qdone","");EXTRA=0;sv("qextra","0");setClock(j);if(j.extra!==undefined)setExtra(j.extra,true);smsg("");begin();
+}
+async function resume(){
+ try{who=JSON.parse(ld("qwho"))}catch(e){CLR();return}
+ try{await loadP(who.cls)}catch(e){CLR();return}
+ viol=parseInt(ld("qviol")||"0",10);try{vlog=JSON.parse(ld("qvlog")||"[]")}catch(e){vlog=[]}
+ let j=null;try{j=await api({action:"start"})}catch(e){}
+ if(j&&!j.ok){CLR();return}
+ EXTRA=parseFloat(ld("qextra")||"0")||0;if(j){setClock(j);if(j.extra!==undefined)setExtra(j.extra,true)}else{BASE=parseInt(ld("qstart"),10);calcEnd()}
+ begin();if(document.fullscreenEnabled&&!document.fullscreenElement)$("#fsask").classList.remove("hide");
+}
+function boot(){
+ const cs=$("#cls"),nm=$("#nm");
+ cs.onchange=()=>{$("#cnt").textContent="–";if(cs.value)loadP(cs.value).then(()=>{$("#cnt").textContent=P.length}).catch(()=>{});nm.replaceChildren(new Option("Select your name",""));(ROSTER[cs.value]||[]).forEach(n=>nm.appendChild(new Option(n,n)));nm.disabled=!cs.value};
+ $("#go").onclick=start;
+ setTimeout(localStart,500);
+ $("#prev").onclick=()=>show(Math.max(0,cur-1));
+ $("#next").onclick=()=>show(Math.min(P.length-1,cur+1));
+ $("#wok").onclick=()=>{$("#warn").classList.add("hide");if(document.fullscreenEnabled)goFS()};
+ $("#fsok").onclick=()=>{goFS();$("#fsask").classList.add("hide")};
+ document.addEventListener("fullscreenchange",()=>{if(!running||done||!document.fullscreenEnabled)return;if(document.fullscreenElement){$("#fsask").classList.add("hide");return}viol1();setTimeout(()=>{if(running&&!done&&!document.fullscreenElement&&$("#warn").classList.contains("hide"))$("#fsask").classList.remove("hide")},300)});
+ let armed=false;
+ $("#sub").onclick=e=>{if(!armed){armed=true;e.target.textContent="Press again to confirm submit";setTimeout(()=>{armed=false;e.target.textContent="Submit"},5000);return}submit("manual")};
+ addEventListener("blur",viol1);addEventListener("focus",showWarn);
+ document.addEventListener("visibilitychange",()=>{document.hidden?viol1():showWarn()});
+ addEventListener("beforeunload",e=>{if(running||uploading){e.preventDefault();e.returnValue=""}});
+ if(ld("qdone")==="1")CLR();
+ if(ld("qstart")&&ld("qwho"))resume();
+}
+$("#go").disabled=true;$("#go").textContent="Loading editor…";
+let finished=false;const fin=()=>{if(finished)return;finished=true;if(!M){const b=document.createElement("div");b.className="card";b.style.cssText="border-color:#ea580c;margin:0 0 16px";b.textContent="The code editor could not load (the editor files come from the internet and are blocked or offline here). A basic text box is used instead, without autocomplete. Open this page from its normal web link with internet and it will work.";document.querySelector("main").prepend(b)}$("#go").disabled=false;$("#go").textContent="Start quiz";boot()};
+setTimeout(fin,6000);
+if(window.require){require.config({paths:{vs:CDN+"/vs"}});require(["vs/editor/editor.main"],()=>{setupMonaco(window.monaco);fin()},fin)}else fin();
+</script>
+</body>
+</html>
