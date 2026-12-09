@@ -34,12 +34,12 @@ window.PROBLEMS=[
  {
    "t": "findIntersection (line and line)",
    "lv": "Geometry",
-   "d": "Two lines are given in general form. Determine whether they intersect at one point, are parallel, or are the same line.",
-   "i": "First line: A1 B1 C1 for A1x + B1y + C1 = 0.\nSecond line: A2 B2 C2 for A2x + B2y + C2 = 0.",
-   "o": "If they meet at one point print: x y (2 decimal places).\nPrint Parallel for distinct parallel lines.\nPrint Coincident for the same line.",
-   "x": "Input:\n1 1 -4\n1 -1 0\nOutput:\n2.00 2.00\nx + y - 4 = 0 and x - y = 0 meet at (2, 2).",
-   "s": "1 1 -4\n1 -1 0",
-   "f": "Format: A1 B1 C1, then A2 B2 C2. Use the determinant D = A1*B2 - A2*B1. Write a complete program with main()."
+   "d": "Two lines are given in slope-intercept form: y = m1*x + c1 and y = m2*x + c2. Determine whether they intersect at one point, are parallel, or are the same line.",
+   "i": "First line: m1 c1 (slope and intercept of line 1).\nSecond line: m2 c2 (slope and intercept of line 2).",
+   "o": "If the lines meet at one point print: The lines intersect at (x, y)\nIf they are the same line print: The lines are the same (infinite intersections).\nIf they are parallel print: The lines are parallel and do not intersect.",
+   "x": "Input:\n-1 4\n1 0\nOutput:\nThe lines intersect at (2, 2)\ny = -x + 4 and y = x meet at x = (c2 - c1) / (m1 - m2) = 2, then y = m1*x + c1 = 2.",
+   "s": "-1 4\n1 0",
+   "f": "Format: m1 c1, then m2 c2 (use double). If m1 == m2 the lines are parallel or the same; otherwise x = (c2 - c1) / (m1 - m2). Write a complete program with main()."
  },
  {
    "t": "Knapsack",
